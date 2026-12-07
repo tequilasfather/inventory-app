@@ -39,7 +39,6 @@ def add_products():
     inventory[product] = inventory.get(product, 0) + quantity
     save_inventory()
 
-
 def check_products():
     product_choice = input("Enter Product: ").lower().strip()
     # user selects a product of choice to check specifically for that product.
@@ -47,7 +46,6 @@ def check_products():
         print(f"Product: {product_choice} | Quantity: {inventory[product_choice]}")
     else:
         print("Product does not exist")
-
 
 def remove_products():
     product = input("Enter Product: ").lower().strip()
@@ -77,7 +75,6 @@ def remove_products():
     else:
         print("Product does not exist. ")
     
-
 
 
 
