@@ -9,43 +9,31 @@ def list_products():
         for name, qty in inventory.items():
             print(f'{name} | {qty}')
 
-
-# start a loop that repeats forever
-while True:
-    # print the menu for the user to select an option
-    print('1. Add Product\n2. Check Product\n3. List all Products\n4. Remove Product\n5. Quit')
-    # ask the user for their choice
-    choice = input('Select: ')
-    if choice == '1':
+def add_products():
         product = input('Enter Product: ').lower().strip()
-        if product in inventory:
-            print(f'{product} already exists. {product} | {inventory[product]} ')
-            continue
         #ask the user for the quantity of the product and check if it is a valid number
         try:
             quantity = int(input('Enter Quantity: ')) 
         except ValueError:
             print('Enter a number. ')
-            continue
+            return
         if quantity <= 0:
             print('Enter a valid amount (more than 0). ')
-            continue
+            return
         elif product == '':
             print('You can not leave it empty. ')
-            continue 
+            return 
         inventory[product] = inventory.get(product, 0) + quantity
-    # ask the user the name of the prodct and display it to them with the quantity. 
-    elif choice == '2':
+
+def check_products():
         product_choice = input('Enter Product: ').lower().strip()
         #user selects a product of choice to check specifically for that product. 
         if product_choice in inventory:
             print(f'Product: {product_choice} | Quantity: {inventory[product_choice]}')
         else:
             print('Product does not exist')
-    elif choice == '3':
-        list_products()
-    #user can remove a product from the inventory by entering the name of the product and the quantity to remove.
-    elif choice == '4':
+
+def remove_products():
         remove_product = input('Enter Product: ').lower().strip()
         if remove_product in inventory:
             #ask the user for the quantity of the product to remove and check if it is a valid number
@@ -53,15 +41,15 @@ while True:
                 remove_quantity = int(input('Enter quantity to remove: '))
             except ValueError:
                 print('Enter a number.')
-                continue
+                return
             #check if the quantity to remove is less than or equal to 0 or greater than the available quantity
             if remove_quantity <= 0:
                     print('Number can not be less than 1. ')
-                    continue
+                    return
             #check if the quantity to remove is greater than the available quantity.     
             elif remove_quantity > inventory[remove_product]:
                 print(f'Only {inventory[remove_product]} available. ')
-                continue
+                return
             #if the quantity to remove is valid, subtract it from the available quantity and display the new quantity.
             inventory[remove_product] -= remove_quantity
             #check if the product is now out of stock and display a message accordingly.
@@ -71,6 +59,28 @@ while True:
                 print(f'{remove_product} now has {inventory[remove_product]} left') 
         else:
             print('Product does not exist. ')
+
+
+# start a loop that repeats forever
+while True:
+    # print the menu for the user to select an option
+    print('1. Add Product\n2. Check Product\n3. List all Products\n4. Remove Product\n5. Quit')
+    # ask the user for their choice
+    choice = input('Select: ')
+    if choice == '1':
+        add_products()
+
+    # ask the user the name of the prodct and display it to them with the quantity. 
+    elif choice == '2':
+        check_products()
+
+    elif choice == '3':
+        list_products()
+
+    #user can remove a product from the inventory by entering the name of the product and the quantity to remove.
+    elif choice == '4':
+         remove_products()
+
     elif choice == '5':
         print('Goodbye!')
         break 
