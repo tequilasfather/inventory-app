@@ -1,5 +1,14 @@
 #create an empty dictionary called inventory
 inventory = {} 
+#create a function for list all products.
+def list_products():
+    #user can see a list of the products added plus the quantity of each product. 
+    if not inventory: 
+        print('Inventory is empty. ')
+    else:
+        for name, qty in inventory.items():
+            print(f'{name} | {qty}')
+
 
 # start a loop that repeats forever
 while True:
@@ -34,12 +43,7 @@ while True:
         else:
             print('Product does not exist')
     elif choice == '3':
-        #user can see a list of the products added plus the quantity of each product. 
-        if not inventory: 
-            print('Inventory is empty. ')
-        else:
-            for name, qty in inventory.items():
-                print(f'{name} | {qty}')
+        list_products()
     #user can remove a product from the inventory by entering the name of the product and the quantity to remove.
     elif choice == '4':
         remove_product = input('Enter Product: ').lower().strip()
