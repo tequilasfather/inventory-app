@@ -1,16 +1,25 @@
 import json
+import os
 
 
 def save_inventory():
-    with open ('inventory.json', 'w') as file:
+    with open("inventory.json", "w") as file:
         json.dump(inventory, file)
+
 
 def load_inventory():
     try:
-        with open ('inventory.json', 'r') as file:
+        with open("inventory.json", "r") as file:
             return json.load(file)
     except FileNotFoundError:
         return {}
+    except json.JSONDecodeError:
+        os.replace("inventory.json", "inventory.json.bak")
+        print(
+            "Saved file was damaged. Backed it up as inventory.json.bak and started fresh."
+        )
+        return {}
+
 
 # create a function for list all products.
 def list_products():
@@ -39,6 +48,7 @@ def add_products():
     inventory[product] = inventory.get(product, 0) + quantity
     save_inventory()
 
+
 def check_products():
     product_choice = input("Enter Product: ").lower().strip()
     # user selects a product of choice to check specifically for that product.
@@ -46,6 +56,7 @@ def check_products():
         print(f"Product: {product_choice} | Quantity: {inventory[product_choice]}")
     else:
         print("Product does not exist")
+
 
 def remove_products():
     product = input("Enter Product: ").lower().strip()
@@ -74,12 +85,6 @@ def remove_products():
             print(f"{product} now has {inventory[product]} left")
     else:
         print("Product does not exist. ")
-    
-
-
-
-
-
 
 
 inventory = load_inventory()
