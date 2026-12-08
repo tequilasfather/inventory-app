@@ -37,15 +37,29 @@ def add_products():
     if product == "":
         print("You can not leave it empty. ")
         return
+
     try:
         quantity = int(input("Enter Quantity: "))
     except ValueError:
-        print("Enter a number. ")
-        return
+        print("Enter a number")
+        return 
     if quantity <= 0:
-        print("Enter a valid amount (more than 0). ")
-        return
-    inventory[product] = inventory.get(product, 0) + quantity
+                print("Enter a valid amount (more than 0). ")
+                return
+    
+    if product in inventory:
+        inventory[product]["quantity"] += quantity
+    else:
+        try:
+            price = float(input("Enter Price: "))
+        except ValueError:
+            print("Enter a number. ")
+            return
+        if price < 0:
+            print("Enter a valid amount. ")
+            return
+        inventory[product] = {"quantity": quantity, "price": price }
+    print(inventory)
     save_inventory()
 
 
