@@ -27,8 +27,12 @@ def list_products():
     if not inventory:
         print("Inventory is empty. ")
     else:
-        for name, qty in inventory.items():
-            print(f"{name} | {qty}")
+        for name, info in inventory.items():
+            price = info["price"]
+            qty = info["quantity"]
+            print(f"{name} | {qty} | R{price:.2f}")
+
+
 
 
 def add_products():
@@ -59,7 +63,7 @@ def add_products():
             print("Enter a valid amount. ")
             return
         inventory[product] = {"quantity": quantity, "price": price }
-    print(inventory)
+
     save_inventory()
 
 
@@ -67,7 +71,7 @@ def check_products():
     product_choice = input("Enter Product: ").lower().strip()
     # user selects a product of choice to check specifically for that product.
     if product_choice in inventory:
-        print(f"Product: {product_choice} | Quantity: {inventory[product_choice]}")
+        print(f"Product: {product_choice} | Qty: {inventory[product_choice]["quantity"]} | Price: R{inventory[product_choice]["price"]} ")
     else:
         print("Product does not exist")
 
@@ -86,17 +90,17 @@ def remove_products():
             print("Number can not be less than 1. ")
             return
         # check if the quantity to remove is greater than the available quantity.
-        elif remove_quantity > inventory[product]:
+        elif remove_quantity > inventory[product]["quantity"]:
             print(f"Only {inventory[product]} available. ")
             return
         # if the quantity to remove is valid, subtract it from the available quantity and display the new quantity.
-        inventory[product] -= remove_quantity
+        inventory[product]["quantity"] -= remove_quantity
         save_inventory()
         # check if the product is now out of stock and display a message accordingly.
-        if inventory[product] == 0:
+        if inventory[product]["quantity"] == 0:
             print(f"{product} is now out of stock (0)")
         else:
-            print(f"{product} now has {inventory[product]} left")
+            print(f"{product} now has {inventory[product]["quantity"]} left")
     else:
         print("Product does not exist. ")
 
